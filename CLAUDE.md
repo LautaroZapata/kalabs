@@ -3,23 +3,36 @@
 ## Identidad visual: ritual obligatorio antes de cada prospecto
 
 **SIEMPRE, SIN EXCEPCIONES.** Ningún prospecto nuevo empieza a escribirse hasta
-completar estos cinco pasos. Un prospecto que parece hecho por IA no vende: la
-identidad visual es lo único que separa un negocio del de al lado.
+completar estos seis pasos. Un prospecto que parece hecho por IA no vende: la
+identidad visual es lo único que separa un negocio del de al lado. En Kalabs buscamos crear una **experiencia digital única y memorable**, no algo genérico armado con IA y listo: va mucho más allá.
 
-### Los cinco pasos
+### Los seis pasos obligatorios
 
-1. **Leer el rubro y el material del cliente** (fotos, logo, local, competencia).
+1. **Inspeccionar los prospectos ya creados en `prospectos/` (PROHIBIDO REPETIR INTERFACES).**
+   Abrir y revisar la carpeta `prospectos/` (analizar sus `CLAUDE.md`, layouts, estructuras de héroe, tipografías y recursos utilizados). **Está terminantemente prohibido repetir o clonar diseños de interfaces.** Cada prospecto debe ser único, con una propuesta visual y de interacción pensada exclusivamente para ese cliente.
+2. **Leer el rubro y el material del cliente** (fotos, logo, local, competencia).
    Sin eso no hay decisión estética posible.
-2. **Elegir un eje estético fuerte y nombrarlo.** Una sola dirección, declarada
+3. **Elegir un eje estético fuerte y nombrarlo.** Una sola dirección, declarada
    en una frase. Ejemplo: "carnicería de barrio, papel de envolver y tipografía
    de cartel pintado a mano". Si el eje no se puede nombrar, todavía no existe.
-3. **Recorrer la tabla de recursos de abajo y elegir.** Máximo **un** recurso de
+4. **Recorrer la tabla de recursos de abajo y elegir.** Máximo **un** recurso de
    identidad, **uno** de motion y **uno** de componentes. Más que eso infla el
    bundle y diluye el eje.
-4. **Dejar la decisión escrita** en el `CLAUDE.md` del prospecto, con el eje
-   estético, los recursos elegidos y el motivo. Sirve para que el próximo cambio
-   no rompa la dirección.
-5. **Pasar la lista negra anti-genérico, QA y la auditoría obligatoria de seguridad con `security-audit` de Cloudflare** antes de dar por cerrado cualquier prospecto o implementación.
+5. **Diseñar el Hero como la sección más atractiva del sitio (100vh obligatorio) y dejar la decisión escrita** en el `CLAUDE.md` del prospecto: eje estético, recursos elegidos, por qué la interfaz es distinta a los otros prospectos y estructura del hero. Sirve para que el próximo cambio no rompa la dirección.
+6. **Pasar la lista negra anti-genérico, QA y la auditoría obligatoria de seguridad con `security-audit` de Cloudflare** antes de dar por cerrado cualquier prospecto o implementación.
+
+### Filosofía Kalabs: Experiencia Digital y el Hero de 100vh
+
+#### Una verdadera Experiencia Digital (Más allá de la IA genérica)
+Kalabs no entrega sitios web comoditizados ni plantillas de IA clonadas. La misión es brindar una **experiencia digital inmersiva y de autor**:
+- Cada interfaz debe responder fielmente al oficio, producto o servicio del cliente.
+- Ritmo de lectura cuidado, micro-interacciones con sentido, texturas o detalles gráficos propios.
+- Si un diseño podría pertenecer a cualquier otro negocio cambiando solo el logo, **no es Kalabs**.
+
+#### El Hero: La pieza reina y más atractiva (Siempre 100vh)
+- **Máxima atracción visual:** El Hero es el ancla y la carta de presentación: **debe ser visualmente la sección más atractiva, impactante y magnética de todo el sitio**.
+- **100vh estricto e innegociable:** El Hero **SIEMPRE debe medir `100vh`** (`100dvh` / `min-h-screen` / `h-screen`, cubriendo el 100 % del alto de pantalla tanto en escritorio como en móviles).
+- **Impacto inicial:** Debe atrapar al visitante al instante con una atmósfera cautivadora, contrastes precisos, tipografía de carácter y elementos visuales potentes, antes de proponer cualquier desplazamiento.
 
 ### Tabla de recursos
 
@@ -113,6 +126,8 @@ copiada entera es un sitio de otro rubro con el logo cambiado.
 
 Si el prospecto tiene alguna de estas, el diseño no está terminado:
 
+- **Repetir layouts, estructuras de héroe, grillas o patrones de interfaces ya usados en otros prospectos de `prospectos/`.**
+- **Hero que no mida 100vh / 100dvh o que no sea la sección visualmente más atractiva e impactante de toda la web.**
 - Degradado violeta o azul sobre fondo oscuro.
 - Héroe centrado + tres tarjetas iguales + CTA, en ese orden.
 - Inter, Geist o la tipografía por defecto del framework en todo el sitio. Tampoco caer en el comodín perezoso de agencia IA: repetir siempre la dupla Switzer (cuerpo) + Chillax (titulares) sin importar el rubro del negocio.
@@ -124,9 +139,11 @@ Si el prospecto tiene alguna de estas, el diseño no está terminado:
 
 #### Excluyentes
 
-Estas tres no se discuten ni se justifican por el eje estético. Si aparece
+Estas no se discuten ni se justifican por el eje estético. Si aparece
 alguna, el prospecto se rehace antes de mostrarse:
 
+- **Repetir el diseño o estructura de otro prospecto.** Cada prospecto es una experiencia digital única. Si comparte la misma estructura de interfaz o layout que otro prospecto de la carpeta, se rediseña por completo.
+- **Hero menor a 100vh o sin impacto visual.** El Hero es el punto más magnético de la experiencia; si no ocupa el alto completo del viewport (100vh / 100dvh) o parece una plantilla genérica, queda excluido.
 - **Nada de tags sobre los títulos.** Ni la barrita, ni el guion, ni el puntito,
   ni la palabrita en mayúsculas espaciadas que va arriba de un título a modo de
   "eyebrow". Es la firma más evidente de un sitio hecho con IA. El título
@@ -225,9 +242,7 @@ que el proyecto usa de verdad, con `pnpm add`; nada se suma "por si acaso".
 ## Feed de Instagram
 
 **Antes de crear publicaciones nuevas, leer `docs/feed.md` entero.** Tiene el
-tono (formal, de usted), la línea de diseño, el registro de temas ya usados y
-dónde quedan las publicadas en Drive. Al terminar una tanda, se suman los temas
-nuevos a ese registro.
+tono (formal, de usted), la línea de diseño oficial (**Cinematografía Documental + Tipografía Suiza / Editorial**, descartadas las tarjetas 3D flotantes y las formas geométricas planas genéricas), el pipeline con Google AI Pro / AIAV y Satori, el registro de temas ya usados y dónde quedan las publicadas en Drive. Al terminar una tanda, se suman los temas nuevos a ese registro.
 
 ## Gestor de paquetes
 
@@ -245,6 +260,20 @@ nuevos a ese registro.
 El único lockfile válido es `pnpm-lock.yaml`; `package-lock.json` y `yarn.lock`
 están en `.gitignore`. La versión de pnpm queda fijada en el campo
 `packageManager` del `package.json`.
+
+## Despliegue de Prospectos en Vercel: Prohibido Vincular a Git
+
+**REGLA CRÍTICA:** La carpeta `prospectos/` está en `.gitignore` y **no existe en GitHub**.
+1. **NUNCA vincular un proyecto de prospecto al repositorio de GitHub (`kalabs` ni ningún otro)**: si se conecta en Vercel, cualquier commit o push a la rama `main` de Kalabs disparará un despliegue automático que compilará la raíz del repositorio y **pisará el sitio del prospecto con la web de Kalabs**.
+2. **Despliegue exclusivo vía CLI**: desplegar siempre desde la carpeta del prospecto (`prospectos/<nombre>`) con:
+   ```bash
+   pnpm dlx vercel --prod
+   ```
+   Si la CLI pregunta `? Connect to Git repository LautaroZapata/kalabs? (y/N)`, responder siempre **NO (`N`)**.
+3. **Verificación**: si por alguna razón el proyecto queda vinculado, desconectar de inmediato con:
+   ```bash
+   pnpm dlx vercel git disconnect -y
+   ```
 
 <!-- BEGIN:nextjs-agent-rules -->
 

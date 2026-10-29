@@ -102,9 +102,14 @@ export async function enviarConsulta(_previo: Estado, form: FormData): Promise<E
 
   const datos: Valores = { ...valores, necesito };
 
+  /* Higiene de cabeceras: eliminar cualquier salto de línea CRLF para evitar inyección de cabeceras */
+  const limpiarLinea = (s: string) => s.replace(/[\r\n\t]+/g, " ").trim();
+  const remitenteNombre = limpiarLinea(valores.nombre);
+  const entidad = limpiarLinea(valores.negocio || valores.nombre);
+
   /* El asunto tiene que servir en una lista de veinte: quién y de qué, sin
      abrir. El corchete con el nombre del estudio es lo que deja filtrarlos. */
-  const asunto = `[${SITE.nombre}] ${necesito} — ${valores.negocio || valores.nombre}`;
+  const asunto = `[${SITE.nombre}] ${limpiarLinea(necesito)} — ${entidad}`;
 
   try {
     await obtenerTransporte(usuario, clave).sendMail({
@@ -116,7 +121,7 @@ export async function enviarConsulta(_previo: Estado, form: FormData): Promise<E
       to: usuario,
       /* Lo que hace que el aviso sirva: apretar «responder» en la bandeja le
          escribe a quien completó el formulario, no a nosotros mismos. */
-      replyTo: { name: valores.nombre, address: valores.correo },
+      replyTo: { name: remitenteNombre, address: valores.correo },
       subject: asunto,
       html: avisoHtml(datos),
       /* La versión plana no es un trámite: es lo que ve quien lee en modo texto

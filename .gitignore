@@ -23,6 +23,11 @@ prospectos/
 # y no al repo: lo que se versiona es el catálogo y el diseño, no los PNG.
 # Esta línea queda como red por si alguien apunta FEED_OUT acá adentro.
 feed-out/
+feed-fondos/
+outputs/
+videos/
+~/
+.opencode/
 next-env.d.ts
 tsconfig.tsbuildinfo
 

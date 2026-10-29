@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Kalabs — Web — Resumen</title>
+<style>
+  @font-face {
+    font-family: "Hanken";
+    src: url("fuentes/HankenGrotesk-Regular.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "Hanken";
+    src: url("fuentes/HankenGrotesk-Medium.ttf") format("truetype");
+    font-weight: 500;
+  }
+  @font-face {
+    font-family: "Hanken";
+    src: url("fuentes/HankenGrotesk-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+  }
+  @font-face {
+    font-family: "Hanken";
+    src: url("fuentes/HankenGrotesk-Bold.ttf") format("truetype");
+    font-weight: 700;
+  }
+
+  :root {
+    --ink: #0f1214;
+    --paper: #f7f2e7;
+    --bone: #efe7d6;
+    --bone-2: #e4dbc7;
+    --bone-dim: #b9b2a4;
+    --ember: #ff6b1a;
+    --terra: #9c3f26;
+    --line: #d6cbb8;
+    --gray: #5d5a53;
+    --display: "Hanken", "Helvetica Neue", Arial, sans-serif;
+    --body: "Hanken", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+  }
+
+  body {
+    font-family: var(--body);
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .hoja {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    padding: 13mm 15mm 9mm;
+    background: var(--paper);
+    border-top: 2mm solid var(--terra);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 4.5mm;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .lockup {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+  }
+
+  .lockup .k {
+    width: 8.5mm;
+    height: 8.5mm;
+    color: var(--ink);
+  }
+
+  .lockup .marca {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 16pt;
+    letter-spacing: -.025em;
+  }
+
+  .meta {
+    font-size: 7pt;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    text-align: right;
+    color: #6f6b62;
+    line-height: 1.6;
+  }
+
+  .meta b {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 64mm;
+    gap: 8mm;
+    align-items: end;
+    margin-top: 9mm;
+  }
+
+  .rotulo {
+    font-size: 6.8pt;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 2.2mm;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 30pt;
+    line-height: 1;
+    letter-spacing: -.035em;
+    margin: 0;
+  }
+
+  h1 .terra { color: var(--terra); }
+
+  .bajada {
+    font-size: 8.8pt;
+    line-height: 1.45;
+    color: var(--gray);
+    margin: 0 0 1mm;
+  }
+
+  .frase {
+    background: rgba(239,231,214,.55);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-left: 1.2mm solid var(--terra);
+    border-radius: 2mm;
+    padding: 4.4mm 5mm;
+    margin-top: 6mm;
+  }
+
+  .frase .rotulo {
+    color: var(--terra);
+    margin-bottom: 1.6mm;
+  }
+
+  .frase p {
+    font-size: 9.2pt;
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .frase b {
+    color: var(--terra);
+  }
+
+  .numeros {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4mm;
+    margin-top: 5mm;
+  }
+
+  .numeros > div {
+    border-top: 1px solid var(--line);
+    padding-top: 3.2mm;
+  }
+
+  .numeros strong {
+    display: block;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 17pt;
+    line-height: 1;
+    letter-spacing: -.03em;
+    color: var(--terra);
+  }
+
+  .numeros span {
+    display: block;
+    margin-top: 1.2mm;
+    font-size: 7.2pt;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--gray);
+  }
+
+  .dos {
+    display: grid;
+    grid-template-columns: 1.06fr .94fr;
+    gap: 5mm;
+    margin-top: 6mm;
+  }
+
+  .panel {
+    background: var(--bone);
+    border-radius: 4mm;
+    padding: 4.5mm 5mm 3.5mm;
+  }
+
+  .panel.si { border-top: 1mm solid var(--terra); }
+  .panel.no { border-top: 1mm solid #8a8479; }
+
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 4mm;
+    padding-bottom: 2.4mm;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .panel-head .rotulo {
+    margin-bottom: 1.3mm;
+  }
+
+  .panel.no .rotulo { color: var(--terra); }
+
+  .panel-head h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 12.5pt;
+    line-height: 1.1;
+    letter-spacing: -.025em;
+    margin: 0;
+  }
+
+  .cuenta {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 17pt;
+    line-height: 1;
+    color: var(--terra);
+    opacity: .5;
+  }
+
+  .items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .items li {
+    display: grid;
+    grid-template-columns: 4.8mm 1fr;
+    gap: 2.4mm;
+    align-items: start;
+    padding: 2.9mm 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .items li:first-child {
+    border-top: 0;
+    padding-top: 2.6mm;
+  }
+
+  .ico {
+    position: relative;
+    display: block;
+    width: 4.8mm;
+    height: 4.8mm;
+    border-radius: 50%;
+    margin-top: 0;
+    flex: none;
+  }
+
+  .ico svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: 2.6mm;
+    height: 2.6mm;
+    transform: translate(-50%, -50%);
+  }
+
+  .ico.si {
+    background: rgba(156,63,38,.12);
+    color: var(--terra);
+  }
+
+  .ico.no {
+    background: rgba(15,18,20,.08);
+    color: #6b675e;
+  }
+
+  .items b {
+    display: block;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 9.2pt;
+    line-height: 1.15;
+    letter-spacing: -.015em;
+    margin-bottom: .7mm;
+  }
+
+  .items span {
+    display: block;
+    font-size: 7.6pt;
+    line-height: 1.35;
+    color: var(--gray);
+  }
+
+  .alcance {
+    margin-top: 5mm;
+    padding: 4mm 5mm;
+    border: 1px solid var(--line);
+    border-left: 1.2mm solid var(--terra);
+    border-radius: 2mm;
+    background: rgba(239,231,214,.45);
+  }
+
+  .alcance .rotulo {
+    margin-bottom: 1.6mm;
+  }
+
+  .alcance p {
+    font-size: 8.2pt;
+    line-height: 1.45;
+    margin: 0;
+    color: #4f4b44;
+  }
+
+  .alcance b { color: var(--ink); }
+
+  .condiciones {
+    margin-top: 5mm;
+    padding-top: 3.5mm;
+    border-top: 1px solid var(--line);
+  }
+
+  .condiciones .rotulo {
+    margin-bottom: 2mm;
+  }
+
+  .condiciones .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2mm 6mm;
+  }
+
+  .condiciones p {
+    position: relative;
+    margin: 0;
+    padding-left: 3mm;
+    font-size: 7.6pt;
+    line-height: 1.4;
+    color: #6b675e;
+  }
+
+  .condiciones p::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .55em;
+    width: 1mm;
+    height: 1mm;
+    border-radius: 50%;
+    background: var(--bone-dim);
+  }
+
+  .condiciones b { color: var(--ink); }
+
+  .folio {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4mm;
+    margin-top: auto;
+    padding-top: 3mm;
+    border-top: 1px solid var(--line);
+    font-size: 6.5pt;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: #7a756b;
+  }
+
+  .folio .centro {
+    color: var(--terra);
+    letter-spacing: .1em;
+  }
+</style>
+</head>
+<body>
+<main class="hoja">
+  <header class="top">
+    <div class="lockup">
+      <svg class="k" viewBox="0 0 1943 1894" fill="currentColor" aria-hidden="true">
+        <path transform="matrix(3.355663,0,0,3.355663,-1500.083401,-5850.937023)" d="M966.508,1743.601L1025.877,1802.97C1025.877,1802.97 995.231,1930.64 984.649,1994.269C974.162,2057.327 962.385,2184.745 962.385,2184.745C962.385,2184.745 977.731,2212.419 981.351,2227.622C986.161,2247.824 992.345,2294.137 991.245,2305.956C990.687,2311.958 979.206,2302.6 974.754,2298.535C962.111,2286.991 927.341,2249.611 915.385,2236.693C910.866,2231.809 906.04,2226.111 903.017,2221.026C900.304,2216.463 897.245,2206.183 897.245,2206.183C897.245,2206.183 901.917,2139.943 901.367,2123.727C901.18,2118.198 899.435,2108.201 893.946,2108.884C855.329,2113.694 733.843,2135.958 669.664,2152.587C614.716,2166.824 508.873,2208.657 508.873,2208.657L447.03,2148.464L597.926,2094.042L851.069,2042.919C851.069,2042.919 821.659,1962.524 813.963,1924.181C806.637,1887.681 804.206,1842.274 804.893,1812.864C805.41,1790.716 818.086,1747.724 818.086,1747.724C818.086,1747.724 870.171,1798.847 883.227,1813.689C889.081,1820.344 894.521,1828.119 896.42,1836.777C902.329,1863.713 918.683,1975.304 918.683,1975.304C918.683,1975.304 932.976,1862.201 940.947,1823.584C946.605,1796.172 966.508,1743.601 966.508,1743.601Z"/>
+      </svg>
+      <span class="marca">Kalabs</span>
+    </div>
+    <div class="meta">Documento de servicio<br><b>Web · 2026</b></div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <div class="rotulo">Alcance del servicio</div>
+      <h1>Tu web,<br><span class="terra">sin sorpresas.</span></h1>
+    </div>
+    <p class="bajada">Lo que incluye, lo que no y las condiciones clave. Todo en una página.</p>
+  </div>
+
+  <div class="frase">
+    <div class="rotulo">Resumen</div>
+    <p>
+      Diseñamos y desarrollamos tu web, configuramos el dominio, realizamos
+      <b>3 rondas de cambios</b> y la entregamos publicada, con todas
+      las credenciales y mantenimiento automático. Los cambios posteriores cuestan
+      <b>USD&nbsp;25</b>.
+    </p>
+  </div>
+
+  <div class="numeros">
+    <div><strong>3</strong><span>rondas de cambios incluidas</span></div>
+    <div><strong>USD&nbsp;25</strong><span>por cambio posterior</span></div>
+    <div><strong>24/7</strong><span>soporte automático</span></div>
+  </div>
+
+  <div class="dos">
+    <section class="panel si">
+      <div class="panel-head">
+        <div>
+          <div class="rotulo">Incluido</div>
+          <h2>Incluido en el servicio.</h2>
+        </div>
+        <div class="cuenta">05</div>
+      </div>
+      <ul class="items">
+        <li>
+          <span class="ico si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><b>Desarrollo web</b><span>Web de una página, adaptada a celular y computadora, publicada.</span></div>
+        </li>
+        <li>
+          <span class="ico si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><b>Configuración de dominio</b><span>Conexión, DNS y SSL. Compra y renovación a cargo del cliente.</span></div>
+        </li>
+        <li>
+          <span class="ico si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><b>3 rondas de cambios</b><span>Tres rondas antes de la aprobación final.</span></div>
+        </li>
+        <li>
+          <span class="ico si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><b>Entrega de credenciales</b><span>Todos los accesos, documentados y a tu nombre.</span></div>
+        </li>
+        <li>
+          <span class="ico si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><b>Soporte automático</b><span>Actualizaciones y corrección de fallas técnicas 24/7.</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel no">
+      <div class="panel-head">
+        <div>
+          <div class="rotulo">No incluido</div>
+          <h2>Fuera del alcance.</h2>
+        </div>
+        <div class="cuenta">04</div>
+      </div>
+      <ul class="items">
+        <li>
+          <span class="ico no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+          <div><b>Identidad de marca</b><span>Logo, paleta y manual: se usa la existente o se cotiza aparte.</span></div>
+        </li>
+        <li>
+          <span class="ico no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+          <div><b>Fotografías del negocio</b><span>Sesión, fotógrafo y edición: las fotos las aporta el cliente.</span></div>
+        </li>
+        <li>
+          <span class="ico no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+          <div><b>Modificaciones posteriores</b><span>Cada modificación posterior tiene un costo de USD&nbsp;25.</span></div>
+        </li>
+        <li>
+          <span class="ico no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+          <div><b>Soporte personal 24/7</b><span>Atención humana en horario de oficina.</span></div>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="alcance">
+    <div class="rotulo">Alcance</div>
+    <p>
+      Todo trabajo que no figure en la lista de lo incluido se cotiza por separado
+      o queda a cargo del cliente. No se realiza ningún trabajo adicional sin
+      aprobación previa.
+    </p>
+  </div>
+
+  <div class="condiciones">
+    <div class="rotulo">Condiciones</div>
+    <div class="cols">
+      <p><b>Precio y plazo:</b> se acuerdan en el presupuesto.</p>
+      <p><b>Dominio:</b> compra y renovación a cargo del cliente.</p>
+      <p><b>Pagos:</b> las modificaciones se abonan antes de realizarse.</p>
+      <p><b>Moneda:</b> valores expresados en dólares (USD).</p>
+    </div>
+  </div>
+
+  <footer class="folio">
+    <span>Kalabs · Web</span>
+    <span class="centro">hola@kalabs.dev · kalabs.dev</span>
+    <span>01 / 01</span>
+  </footer>
+</main>
+</body>
+</html>
