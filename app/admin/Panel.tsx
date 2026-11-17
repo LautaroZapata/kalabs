@@ -30,7 +30,9 @@ const FECHA = new Intl.DateTimeFormat("es-UY", {
   minute: "2-digit",
 });
 
-export default function Panel({ token }: { token: string }) {
+/* La sesión viaja sólo en la cookie httpOnly admin_token: el token no se
+   expone a JavaScript ni a la URL (logs, historial, proxies). */
+export default function Panel() {
   const [montado, setMontado] = useState(false);
   const [pestaña, setPestaña] = useState<"mantenimiento" | "analitica">("mantenimiento");
 
@@ -79,7 +81,7 @@ export default function Panel({ token }: { token: string }) {
   const cargarProyectos = useCallback(async () => {
     setCargandoProyectos(true);
     try {
-      const q = token ? `?token=${encodeURIComponent(token)}` : "";
+      const q = "";
       const r = await fetch(`/api/projects${q}`, { cache: "no-store" });
       if (!r.ok) throw new Error(String(r.status));
       const j = await r.json();
@@ -91,11 +93,11 @@ export default function Panel({ token }: { token: string }) {
     } finally {
       setCargandoProyectos(false);
     }
-  }, [token]);
+  }, []);
 
   // Cargar Analítica en Vivo
   const cargarAnalitica = useCallback(async () => {
-    const q = token ? `?token=${encodeURIComponent(token)}` : "";
+    const q = "";
     try {
       const r = await fetch(`/api/panel${q}`, { cache: "no-store" });
       if (!r.ok) throw new Error(String(r.status));
@@ -106,7 +108,7 @@ export default function Panel({ token }: { token: string }) {
     } catch {
       setVivo(false);
     }
-  }, [token]);
+  }, []);
 
   useEffect(() => {
     cargarProyectos();
@@ -123,7 +125,7 @@ export default function Panel({ token }: { token: string }) {
   const verificarSalud = async (slug?: string) => {
     setVerificandoSalud(true);
     try {
-      const q = token ? `?token=${encodeURIComponent(token)}` : "";
+      const q = "";
       const r = await fetch(`/api/health-check${q}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -153,7 +155,7 @@ export default function Panel({ token }: { token: string }) {
 
     setGuardandoMaint(true);
     try {
-      const q = token ? `?token=${encodeURIComponent(token)}` : "";
+      const q = "";
       const r = await fetch(`/api/maintenance${q}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -219,7 +221,7 @@ export default function Panel({ token }: { token: string }) {
 
     setGuardandoProyecto(true);
     try {
-      const q = token ? `?token=${encodeURIComponent(token)}` : "";
+      const q = "";
       const r = await fetch(`/api/projects${q}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -261,9 +263,7 @@ export default function Panel({ token }: { token: string }) {
     if (!window.confirm(`¿Seguro que deseas eliminar "${nombre}" del panel?`)) return;
 
     try {
-      const q = token
-        ? `?token=${encodeURIComponent(token)}&slug=${encodeURIComponent(slug)}`
-        : `?slug=${encodeURIComponent(slug)}`;
+      const q = `?slug=${encodeURIComponent(slug)}`;
       const r = await fetch(`/api/projects${q}`, { method: "DELETE" });
       const j = await r.json();
       if (j.ok) {

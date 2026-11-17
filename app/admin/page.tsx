@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 
-import { tokenValido } from "@/lib/panel-acceso";
+import { COOKIE_PANEL, tokenValido } from "@/lib/panel-acceso";
 import { loginAdmin } from "./actions";
 
 import Panel from "./Panel";
@@ -15,26 +15,23 @@ export const metadata: Metadata = {
 };
 
 /* /admin es interno: no se enlaza del sitio ni sale en el sitemap.
-   Se autentica vía cookie HTTP-only (vía Server Action POST) o ?token=
-   como fallback para clientes externos / scripts. */
+   Se entra sólo con la cookie httpOnly que deja el login (Server Action POST).
+   Ya no se acepta ?token= en la URL: queda en logs e historial. */
 export default async function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ token?: string; error?: string }>;
+  searchParams: Promise<{ error?: string }>;
 }) {
   const sp = await searchParams;
   const cookieStore = await cookies();
-  const tokenCookie = cookieStore.get("admin_token")?.value;
-  const tokenUrl = sp.token ?? "";
-
-  const tokenEfectivo = tokenValido(tokenCookie) ? tokenCookie : tokenUrl;
-  const abierto = tokenValido(tokenEfectivo);
-  const huboError = sp.error === "1" || (Boolean(tokenUrl) && !abierto);
+  const abierto = tokenValido(cookieStore.get(COOKIE_PANEL)?.value);
+  const huboError = sp.error === "1";
+  const muchosIntentos = sp.error === "2";
 
   return (
     <main id="contenido" className={`caja ${s.admin}`}>
       {abierto ? (
-        <Panel token={tokenEfectivo!} />
+        <Panel />
       ) : (
         <>
           <header className={s.cabeza}>
@@ -50,6 +47,7 @@ export default async function AdminPage({
               required
             />
             {huboError && <p className={s.error}>La clave no es correcta.</p>}
+            {muchosIntentos && <p className={s.error}>Demasiados intentos. Probá de nuevo en unos minutos.</p>}
             <button type="submit">Entrar</button>
           </form>
         </>

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { supabaseServidor } from "@/lib/supabase";
 import { PANEL_PROJECTS } from "@/lib/panel";
+import { permitirIntento } from "@/lib/panel-acceso";
 
 const VALIDOS = new Set(PANEL_PROJECTS.map((p) => p.slug));
 
@@ -47,8 +48,17 @@ export async function POST(req: Request) {
   const project = String(dato.project ?? "").slice(0, 40);
   if (!VALIDOS.has(project as never))
     return NextResponse.json({ ok: false }, { status: 400, headers });
-  const path = String(dato.path ?? "/").slice(0, 300) || "/";
-  const referrer = String(dato.referrer ?? "").slice(0, 300);
+  /* Tope por IP: el beacon manda un ping cada 25 s, así que 60 por minuto deja
+     margen para varias pestañas y corta el relleno masivo de la tabla. */
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "sin-ip";
+  if (!permitirIntento(`track:${ip}`, 60, 60_000))
+    return NextResponse.json({ ok: false }, { status: 429, headers });
+  /* Algunas rutas de los sitios llevan credenciales en la URL (token de una
+     reserva de Cupo, código de invitación de ViaGrúa): no se guardan. */
+  const sinSecretos = (t: string) =>
+    t.replace(/\/(gestionar|unirse)\/[^/?#]+/g, "/$1/:token").replace(/([?&](token|codigo|code|token_hash)=)[^&#]*/gi, "$1:oculto");
+  const path = sinSecretos(String(dato.path ?? "/")).slice(0, 300) || "/";
+  const referrer = sinSecretos(String(dato.referrer ?? "")).slice(0, 300);
   const session = String(dato.session ?? "").slice(0, 64) || "anon";
   const evento = dato.evento === "ping" ? "ping" : "view";
 

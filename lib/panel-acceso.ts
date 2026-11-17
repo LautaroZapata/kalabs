@@ -13,9 +13,34 @@ export function tokenValido(dado: string | null | undefined): boolean {
   return timingSafeEqual(sha(dado), Buffer.from(TOKEN_SHA256, "hex"));
 }
 
+export const COOKIE_PANEL = "admin_token";
+
+/* Orden: header Bearer (clientes externos), cookie httpOnly (el panel web) y,
+   por compatibilidad con la app de escritorio, ?token=. El panel web ya no lo
+   manda por URL: en la query queda en logs, historial y proxies. */
 export function tokenDeRequest(req: Request): string | null {
-  const q = new URL(req.url).searchParams.get("token");
-  if (q) return q;
   const auth = req.headers.get("authorization") ?? "";
-  return auth.startsWith("Bearer ") ? auth.slice(7) : null;
+  if (auth.startsWith("Bearer ")) return auth.slice(7);
+  const cookie = req.headers.get("cookie") ?? "";
+  for (const parte of cookie.split(";")) {
+    const [k, ...v] = parte.trim().split("=");
+    if (k === COOKIE_PANEL && v.length) return decodeURIComponent(v.join("="));
+  }
+  return new URL(req.url).searchParams.get("token");
+}
+
+/* Freno de intentos para el login del panel. En memoria de la instancia: con
+   Fluid Compute las instancias se reutilizan, así que alcanza para cortar un
+   barrido desde una IP; no reemplaza un token largo y aleatorio. */
+const intentos = new Map<string, { n: number; desde: number }>();
+export function permitirIntento(clave: string, max = 5, ventanaMs = 5 * 60_000): boolean {
+  const ahora = Date.now();
+  const r = intentos.get(clave);
+  if (!r || ahora - r.desde > ventanaMs) {
+    intentos.set(clave, { n: 1, desde: ahora });
+    if (intentos.size > 5000) intentos.clear();
+    return true;
+  }
+  r.n += 1;
+  return r.n <= max;
 }

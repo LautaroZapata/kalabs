@@ -1,6 +1,9 @@
 "use server";
 
+import { headers } from "next/headers";
 import nodemailer, { type Transporter } from "nodemailer";
+
+import { permitirIntento } from "./panel-acceso";
 
 import { SITE, UI } from "./content";
 import { OPCIONES, type Estado, type Valores } from "./consulta";
@@ -84,6 +87,12 @@ export async function enviarConsulta(_previo: Estado, form: FormData): Promise<E
   if (texto(form.get("apellido"))) return { estado: "ok" };
 
   const error = (mensaje: string): Estado => ({ estado: "error", mensaje, valores });
+
+  /* Cada envío es un correo real por Gmail: sin freno, alguien puede llenar la
+     casilla o agotar la cuota diaria de la cuenta. 3 consultas cada 10 minutos
+     por IP alcanzan para cualquier persona. */
+  const ip = ((await headers()).get("x-forwarded-for") ?? "").split(",")[0].trim() || "sin-ip";
+  if (!permitirIntento(`consulta:${ip}`, 3, 10 * 60_000)) return error("Recibimos varias consultas seguidas. Probá de nuevo en unos minutos o escribinos por WhatsApp.");
 
   if (valores.nombre.length < 2) return error(UI.form.errorNombre);
   if (!ES_CORREO.test(valores.correo)) return error(UI.form.errorCorreo);

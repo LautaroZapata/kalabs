@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import tls from "node:tls";
+import dns from "node:dns/promises";
+import net from "node:net";
 import { tokenDeRequest, tokenValido } from "@/lib/panel-acceso";
 import {
   actualizarHealthCheck,
@@ -63,6 +65,39 @@ function esUrlSegura(urlStr: string): { segura: boolean; error?: string; parsed?
   }
 }
 
+
+/* El filtro de arriba mira sólo el texto del hostname: un dominio que resuelve
+   a una IP interna, o una IPv6 privada o mapeada (::ffff:127.0.0.1), pasaba.
+   Esto resuelve el nombre y rechaza si CUALQUIERA de sus IPs no es pública. */
+function ipNoPublica(ip: string): boolean {
+  let v = ip.toLowerCase();
+  const mapeada = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(v);
+  if (mapeada) v = mapeada[1];
+  if (net.isIPv4(v)) {
+    const [a, b] = v.split(".").map(Number);
+    return a === 0 || a === 10 || a === 127 || a >= 224 ||
+      (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) ||
+      (a === 198 && (b === 18 || b === 19)) || (a === 192 && b === 0);
+  }
+  if (net.isIPv6(v)) {
+    return v === "::" || v === "::1" || /^f[cd]/.test(v) || /^fe[89ab]/.test(v) ||
+      v.startsWith("::ffff:") || v.startsWith("64:ff9b:") || v.startsWith("ff");
+  }
+  return true;
+}
+
+async function resuelveAPublica(host: string): Promise<boolean> {
+  const limpio = host.replace(/^\[|\]$/g, "");
+  if (net.isIP(limpio)) return !ipNoPublica(limpio);
+  try {
+    const ips = await dns.lookup(limpio, { all: true, verbatim: true });
+    return ips.length > 0 && ips.every((r) => !ipNoPublica(r.address));
+  } catch {
+    return false;
+  }
+}
+
 /** Inspecciona los días restantes del certificado TLS/SSL mediante conexión TLS socket */
 function obtenerDiasRestantesSSL(host: string, port = 443): Promise<number | null> {
   return new Promise((resolve) => {
@@ -114,13 +149,14 @@ async function verificarSaludUrl(urlStr: string): Promise<HealthCheckRecord> {
   const { segura, error, parsed } = esUrlSegura(urlStr);
   const checkedAt = new Date().toISOString();
 
-  if (!segura || !parsed) {
+  const publica = segura && parsed ? await resuelveAPublica(parsed.hostname) : false;
+  if (!segura || !parsed || !publica) {
     return {
       statusCode: null,
       latenciaMs: null,
       sslDiasRestantes: null,
       estaOnline: false,
-      errorMensaje: error || "URL insegura",
+      errorMensaje: error || (segura ? "El host resuelve a una IP no pública" : "URL insegura"),
       checkedAt,
     };
   }
@@ -179,7 +215,7 @@ async function verificarSaludUrl(urlStr: string): Promise<HealthCheckRecord> {
 
         const nuevaUrl = new URL(location, targetUrl).toString();
         const checkSegura = esUrlSegura(nuevaUrl);
-        if (!checkSegura.segura) {
+        if (!checkSegura.segura || !checkSegura.parsed || !(await resuelveAPublica(checkSegura.parsed.hostname))) {
           throw new Error("Redirección a destino no permitido por seguridad");
         }
 
