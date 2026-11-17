@@ -242,7 +242,7 @@ que el proyecto usa de verdad, con `pnpm add`; nada se suma "por si acaso".
 ## Feed de Instagram
 
 **Antes de crear publicaciones nuevas, leer `docs/feed.md` entero.** Tiene el
-tono (formal, de usted), la línea de diseño oficial (**Cinematografía Documental + Tipografía Suiza / Editorial**, descartadas las tarjetas 3D flotantes y las formas geométricas planas genéricas), el pipeline con Google AI Pro / AIAV y Satori, el registro de temas ya usados y dónde quedan las publicadas en Drive. Al terminar una tanda, se suman los temas nuevos a ese registro.
+tono (formal, de usted, simple y orientado a las soluciones), la línea de diseño oficial (**Utopía Surreal en 35mm de Alto Contraste + Editorial Centrado en `Instrument Serif` y `Plus Jakarta Sans 400`**, sin letras dentro de la imagen generada y con la mitad superior despejada para el bloque tipográfico centrado), el pipeline con AIAV (`aiav/scripts/generar_utopia_pura.py` + `revelado.py` en alto contraste) y Satori (`components/feed/UtopiaPura.tsx`), el registro de temas ya usados y dónde quedan las publicadas en Drive. Al terminar una tanda, se suman los temas nuevos a ese registro.
 
 ## Gestor de paquetes
 

@@ -234,7 +234,23 @@ export type Pieza =
         | "wade-sur-macro"
         | "wade-sur-aerea"
         | "wade-sur-telefoto"
-        | "wade-sur-holandes";
+        | "wade-sur-holandes"
+        | "kalabs-elevacion"
+        | "kalabs-automatizar"
+        | "kalabs-web"
+        | "kalabs-sistemas"
+        | "kalabs-datos"
+        | "kalabs-marca"
+        | "kalabs-propia"
+        | "kalabs-respuestas"
+        | "kalabs-clientes"
+        | "kalabs-calle"
+        | "kalabs-contratar"
+        | "kalabs-velocidad"
+        | "kalabs-pedido"
+        | "kalabs-renovar"
+        | "kalabs-resenas"
+        | "kalabs-medir";
     }
   | {
       slug: string;
@@ -887,5 +903,91 @@ export const FEED: Pieza[] = [
     slug: "wade-sur-holandes",
     titulo: "Wade Surreal 4 · BOTS (Ángulo Holandés 15° · Obsidiana & Ámbar)",
     plantilla: "wade-sur-holandes",
+  },
+
+  /* --------------------------------------------------------------------
+     Nueva Etapa Visual de Kalabs (Post de Transición + 5 Soluciones)
+     -------------------------------------------------------------------- */
+  {
+    slug: "kalabs-elevacion",
+    titulo: "00 · Transición — Nos elevamos. Nueva etapa visual.",
+    plantilla: "kalabs-elevacion",
+  },
+  {
+    slug: "kalabs-automatizar",
+    titulo: "01 · Automatizaciones — Menos tareas a mano, más tiempo libre.",
+    plantilla: "kalabs-automatizar",
+  },
+  {
+    slug: "kalabs-web",
+    titulo: "02 · Desarrollo Web — Una web pensada para que le escriban.",
+    plantilla: "kalabs-web",
+  },
+  {
+    slug: "kalabs-sistemas",
+    titulo: "03 · Sistemas a Medida — Todo su negocio en un solo lugar.",
+    plantilla: "kalabs-sistemas",
+  },
+  {
+    slug: "kalabs-datos",
+    titulo: "04 · Control & Datos — Números claros para decidir hoy.",
+    plantilla: "kalabs-datos",
+  },
+  {
+    slug: "kalabs-marca",
+    titulo: "05 · Identidad de Marca — No parecerse al de al lado.",
+    plantilla: "kalabs-marca",
+  },
+
+  /* Utopía Pura, segunda tanda: consejos (06–15) */
+  {
+    slug: "kalabs-propia",
+    titulo: "06 · Web — Las redes se alquilan, su web es propia.",
+    plantilla: "kalabs-propia",
+  },
+  {
+    slug: "kalabs-respuestas",
+    titulo: "07 · Automatizaciones — Las mismas preguntas, respondidas al instante.",
+    plantilla: "kalabs-respuestas",
+  },
+  {
+    slug: "kalabs-clientes",
+    titulo: "08 · Sistemas — Cada cliente, con su historia.",
+    plantilla: "kalabs-clientes",
+  },
+  {
+    slug: "kalabs-calle",
+    titulo: "09 · Marca — Su marca también está en la calle.",
+    plantilla: "kalabs-calle",
+  },
+  {
+    slug: "kalabs-contratar",
+    titulo: "10 · Antes de contratar — Pregunte qué pasa después.",
+    plantilla: "kalabs-contratar",
+  },
+  {
+    slug: "kalabs-velocidad",
+    titulo: "11 · Web — Una web que tarda pierde la consulta.",
+    plantilla: "kalabs-velocidad",
+  },
+  {
+    slug: "kalabs-pedido",
+    titulo: "12 · Automatizaciones — Su cliente sabe dónde está su pedido.",
+    plantilla: "kalabs-pedido",
+  },
+  {
+    slug: "kalabs-renovar",
+    titulo: "13 · Marca — Renovar la marca sin perder lo ganado.",
+    plantilla: "kalabs-renovar",
+  },
+  {
+    slug: "kalabs-resenas",
+    titulo: "14 · Automatizaciones — Después de cada venta, una reseña más.",
+    plantilla: "kalabs-resenas",
+  },
+  {
+    slug: "kalabs-medir",
+    titulo: "15 · Web — No mida visitas, mida consultas.",
+    plantilla: "kalabs-medir",
   },
 ];

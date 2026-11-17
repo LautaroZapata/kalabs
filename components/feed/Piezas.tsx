@@ -171,6 +171,24 @@ import {
   WadeSurMacro,
   WadeSurTelefoto,
 } from "@/components/feed/WadeSurreal";
+import {
+  KalabsAutomatizar,
+  KalabsDatos,
+  KalabsElevacion,
+  KalabsMarca,
+  KalabsSistemas,
+  KalabsWeb,
+  KalabsPropia,
+  KalabsRespuestas,
+  KalabsClientes,
+  KalabsCalle,
+  KalabsContratar,
+  KalabsVelocidad,
+  KalabsPedido,
+  KalabsResenas,
+  KalabsRenovar,
+  KalabsMedir,
+} from "@/components/feed/UtopiaPura";
 
 /* ==========================================================================
    Las piezas del feed que respetan el sistema.
@@ -1003,5 +1021,39 @@ export function pieza(ficha: Pieza): ReactElement {
       return <WadeSurTelefoto />;
     case "wade-sur-holandes":
       return <WadeSurHolandes />;
+
+    /* Nueva Etapa Visual de Kalabs (Transición + 5 Soluciones) */
+    case "kalabs-elevacion":
+      return <KalabsElevacion />;
+    case "kalabs-automatizar":
+      return <KalabsAutomatizar />;
+    case "kalabs-web":
+      return <KalabsWeb />;
+    case "kalabs-sistemas":
+      return <KalabsSistemas />;
+    case "kalabs-datos":
+      return <KalabsDatos />;
+    case "kalabs-marca":
+      return <KalabsMarca />;
+    case "kalabs-propia":
+      return <KalabsPropia />;
+    case "kalabs-respuestas":
+      return <KalabsRespuestas />;
+    case "kalabs-clientes":
+      return <KalabsClientes />;
+    case "kalabs-calle":
+      return <KalabsCalle />;
+    case "kalabs-contratar":
+      return <KalabsContratar />;
+    case "kalabs-velocidad":
+      return <KalabsVelocidad />;
+    case "kalabs-pedido":
+      return <KalabsPedido />;
+    case "kalabs-resenas":
+      return <KalabsResenas />;
+    case "kalabs-renovar":
+      return <KalabsRenovar />;
+    case "kalabs-medir":
+      return <KalabsMedir />;
   }
 }

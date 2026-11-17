@@ -53,59 +53,70 @@ Cada rubro da para mucho. Ángulos sin usar, para arrancar:
   elegir un proveedor, qué preguntar antes de firmar, qué pasa si el
   proveedor desaparece.
 
-## El criterio de diseño (Actualizado 2026-10-28)
+## El criterio de diseño (Actualizado 2026-10-29)
 
-**Eje estético oficial: Cinematografía Documental + Tipografía Suiza / Editorial.**
+**Eje estético oficial: Utopía Surreal en 35mm de Alto Contraste + Editorial Centrado (`Instrument Serif`).**
 
-Kalabs es un estudio digital de desarrollo, sistemas a medida e identidad de marca en Montevideo; no es una agencia genérica de IA. El criterio de diseño rompe de raíz con la estética comoditizada del nicho (fondos oscuros con degradados violeta/azul, renders 3D de esferas cromadas, tarjetas con blur de vidrio y robots).
+Kalabs es un estudio digital de desarrollo, sistemas a medida e identidad de marca en Montevideo; no es una agencia genérica de IA. El criterio visual de nuestras redes sociales eleva la imagen del estudio hacia instalaciones utópicas, escultóricas y magnéticas fotografiadas en 35mm con contraste profundo, combinadas con una maquetación editorial centrada de alta factura y textos simples orientados a las soluciones reales que ofrecemos.
 
-### El choque de dos mundos
+### La estructura de cada pieza
 
-Cada pieza se compone de dos capas deliberadamente contrastadas:
+Cada publicación (`1080 × 1350 px`, formato 4:5 vertical) se compone de dos capas en armonía:
 
-1. **Capa visual de fondo (Táctil, humana y cinematográfica):**
-   - Generada con **Google AI Pro (Imagen 3)** o con **AIAV en local** (Z-Image / ComfyUI + `revelado.py`).
-   - Muestra **negocios reales y objetos físicos de trabajo**: talleres industriales, mostradores de madera, tableros de vehículos de logística, tickets de papel térmico, libretas de turnos, planillas reales, arquitectura urbana rioplatense.
-   - Tratamiento de foto analógica en 35mm (Kodak Portra 400), grano visible, halación en altas luces y luz direccional rasante (tardecita, tungsteno o claraboya). Cero luz plana de mediodía, cero nitidez plástica digital.
+1. **Capa visual de fondo (Instalación utópica surreal en 35mm de alto contraste, sin letras en la imagen):**
+   - Generada en local con **AIAV** (`Z-Image Turbo` en ComfyUI + `scripts/revelado.py`) o **Google AI Pro**, ejecutando `aiav/scripts/generar_utopia_pura.py`.
+   - **Cero letras generadas dentro de la foto:** la imagen nunca contiene palabras escritas en 3D ni texto generado por el modelo de imagen.
+   - **Encuadre con aire superior (Regla 50/50):** la mitad superior de la toma es cielo crepuscular o atmósfera oscura despejada (azul petróleo profundo, índigo nocturno, esmeralda oscuro) para que el texto centrado respire sin tocar la escultura.
+   - **Sujeto en la mitad inferior:** esculturas cinéticas, pabellones de luz, lentes de cristal dicroico, esferas en gravedad cero, corrientes luminosas o formas orgánicas que **representan visualmente la solución** de la que habla el post (automatización sin fricción, umbral web, todo unido en un núcleo, claridad de datos, singularidad de marca).
+   - **Revelado de Alto Contraste Obligatorio (`revelado.py`):**
+     ```bash
+     python aiav/scripts/revelado.py cruda.png final.png \
+       --contraste 0.28 --pie 0.09 --negro 0.002 --hombro 0.15 --blanco 0.99 \
+       --niebla 0.02 --claridad 0.05 --saturacion 1.14 --vibrancia 0.62 \
+       --sombras_desat 0.22 --altas_desat 0.18 --bloom 0.32 --halacion 0.12 \
+       --vineta 0.18 --grano 0.018
+     ```
+     Negros densos y profundos (`0.002`), sin velo lechoso (`--niebla 0.02`), colores vivos y luces doradas/bermellón que brillan sobre la penumbra.
 
-2. **Capa gráfica superior (Rigor técnico y tipográfico suizo):**
-   - Compuesta en código con **Satori / Next.js** (`app/feed/[pieza]`).
-   - Tipografía pesada y de autor: **Bricolage Grotesque 800** para titulares monumentales y **Hanken Grotesk** para el texto técnico y bajadas.
-   - Elementos de taller: sellos clasificadores de producción (`[ KALABS · SISTEMAS ] · REG. 01`), líneas de cota técnica, coordenadas geográficas (`MVD · UY`) y filetes limpios de 1px.
-   - Paleta de la casa: Tinta profunda (`#0f1214`), Papel (`#f7f2e7`), Hueso (`#efe7d6`) y acentos en Brasa (`#ff6b1a`).
+2. **Capa editorial superior (Centrada, limpia y orientada a soluciones):**
+   - Compuesta en código con **Satori / Next.js** (`components/feed/UtopiaPura.tsx` y `lib/fuentes-og.ts`).
+   - **Titular centrado en el tercio superior (`top: 116px`) en `Instrument Serif` (`84px`, `lineHeight: 0.98`):** dos renglones cortos y contundentes que alternan **Romana** e ***Itálica*** en color marfil luminoso (`#fcfaf5`).
+   - **Bajada centrada en `Plus Jakarta Sans 400` (`21px`, `maxWidth: 720px`):** una sola oración simple, directa, en registro formal («de usted») y **orientada a la solución concreta** para el cliente (qué resuelve Kalabs en su negocio real).
+   - **Pie mínimo a los lados (`bottom: 42px`):** numeración y categoría a la izquierda (`01 · AUTOMATIZACIONES`) y `KALABS` a la derecha en `Plus Jakarta Sans 500` con `letter-spacing: 0.2em`. Sin etiquetas («eyebrows») ni puntitos arriba del titular.
 
 ---
 
 ### Pipeline de producción y herramientas
 
-* **Claude:**
-  * Dirección de arte conceptual de cada tanda.
-  * Redacción del titular y bajada (en registro formal, de usted, sin cifras inventadas).
-  * Redacción del prompt fotográfico estricto con especificaciones de lente, luz y escena.
-  * Armado del componente Satori (`components/feed/`).
-* **Google AI Pro / AIAV (Local):**
-  * Generación de la imagen base con la composición y luz exacta.
-  * Para AIAV local: Z-Image Turbo / ComfyUI, revelado con `revelado.py` (curva de film, grano, bloom).
+* **Dirección de arte y código (`components/feed/UtopiaPura.tsx`):**
+  * Definir la metáfora visual utópica ligada a la solución del post.
+  * Redactar el titular en 2 renglones (`Instrument Serif` Romana + *Itálica*) y la bajada simple orientada a la solución (`Plus Jakarta Sans 400`, formal, de usted, sin cifras inventadas).
+* **AIAV Local (`aiav/scripts/generar_utopia_pura.py`):**
+  * Generar en `896×1152` con Z-Image Turbo pidiendo explícitamente `full bleed frameless photograph, no text, no letters, vast dark twilight sky occupying the entire upper half of the frame` y revelar con los parámetros de alto contraste hacia `feed-fondos/`.
+  * Escalar el `<img>` en Satori con `top: -42, left: -42, width: 1164, height: 1434` para asegurar sangre completa sin bordes de negativo.
 * **Para Reels (Video):**
   * Videos de 3 a 5 segundos con **Wan2.2** en `aiav/` en loop perfecto (`revelado.py --vaiven`).
-  * Planos lentos y calmos (humo, lluvia en el vidrio, luz rasante en un escritorio).
-  * Texto tipográfico fijo y sobrio en el centro. Sin subtítulos parpadeantes estilo Hormozi.
+  * Movimiento sutil sobre la instalación utópica y tipografía centrada en `Instrument Serif`.
 
 ---
 
-### Reglas estrictas de prompt (Anti-AI-Slop)
+### Reglas estrictas de prompt
 
-* **PROHIBIDO:** `ai, robot, futuristic, cyberpunk, glowing neon, purple gradient, glassmorphism, 3d render, abstract floating spheres, 8k, ultra-detailed, crisp, trending on artstation`.
-* **OBLIGATORIO:** `35mm film photograph, Kodak Portra 400, late afternoon warm directional light, raking light, soft shadows with natural falloff, shallow depth of field, real textures (raw wood, thermal paper, brushed steel), documentary style`.
+* **PROHIBIDO:**
+  * Letras o palabras dentro de la imagen generada (`no text, no letters, no words anywhere`).
+  * Estética cliché de agencia IA (`robot, cyberpunk, neon purple, 3d UI cards, laptops, dashboards flotantes`).
+  * Esculturas que invadan el tercio superior del lienzo y pisen el texto.
+* **OBLIGATORIO:**
+  * `Surreal utopian 35mm film photograph, Kodak Portra 400, full bleed frameless photograph, no text, no letters, wide vertical composition with vast dark twilight sky occupying the entire upper half of the frame (clean negative space at top), high contrast, deep shadows, luminous highlights`.
 
 ---
 
 ### Lista de descarte (Lo que NO se usa más)
 
-- ❌ **Tarjetas 3D flotantes con sombras esmeriladas:** Se descartan de videos y piezas; eran la firma de plantilla genérica.
-- ❌ **Formas geométricas planas abstractas repetitivas:** Discos, arcos y candados planos aislados que no demostraban nada del negocio real.
-- ❌ **Degradados oscuros con neón o fondos de pantalla estilo tech-startup.**
-- ❌ **Cualquier gráfico que no demuestre un proceso concreto del estudio.**
+- ❌ **Letras 3D o palabras formadas con elementos dentro de la foto generada:** el texto va exclusivamente maquetado arriba con `Instrument Serif` y `Plus Jakarta Sans`.
+- ❌ **Titulares bicolor partidos con naranja estridente o etiquetas con puntito arriba («eyebrows»).**
+- ❌ **Revelado lavado o con neblina alta (`--niebla 0.08`) que apague los negros:** siempre usar el perfil de alto contraste (`--contraste 0.28 --negro 0.002 --niebla 0.02`).
+- ❌ **Tarjetas 3D flotantes con sombras esmeriladas y formas geométricas planas sueltas de la etapa anterior.**
 
 ### Productos: la excepción a «nada de UI»
 
@@ -137,11 +148,21 @@ carrusel, en orden del 1 al 5.
 
 ## Publicación automática (Make)
 
-El escenario «IG Feed: una publicación por día» (Make, zona us2, equipo My
-Team, id 6781225) publica en @kalabs.dev todos los días a las 19:00. Toma de
-la data store «IG Feed: cola de publicaciones» (id 183862) el registro con
-`publicada` en falso y menor `orden`, lo sube con su `descripcion` y lo marca
-como publicado con el id del post y la fecha.
+El escenario «IG Feed: una publicación cada 3 días» (Make, zona us2, equipo
+My Team, id 6781225) publica en @kalabs.dev **cada 3 días a las 19:00** desde
+el 2026-11-16. Corre todos los días a las 19:00, pero el módulo de Instagram
+tiene el filtro «Sólo cada 3 días»: publica cuando
+`floor(epoch/86400) − 1` es múltiplo de 3 (la fórmula se probó en Make antes
+de aplicarla). Para correr el arranque un día, cambiar el `− 1` por `− 0` o
+`− 2`. Toma de la data store «IG Feed: cola de publicaciones» (id 183862) el
+registro con `publicada` en falso y menor `orden`, lo sube con su
+`descripcion` y lo marca como publicado con el id del post y la fecha.
+
+- El plan de Make permite **dos escenarios activos** (este y el de Cupo): para
+  probar otro hay que apagar uno.
+- Desde la mudanza de aiav a E:, las piezas se pueden renderizar sin
+  `pnpm dev` con `node scripts/feed-sin-servidor.mjs <slug>=<Componente>…`
+  (transpila `UtopiaPura.tsx` y usa el mismo `ImageResponse`).
 
 - Instagram exige un JPEG en URL pública y no acepta Drive: cada pieza se
   convierte a JPEG y se sube a catbox.moe. Catbox guarda a veces el archivo
@@ -170,14 +191,18 @@ marca, no de usted.
   `✉️ Consultas: hola@kalabs.dev` y los hashtags. Dos emojis por pieza como
   máximo, contando el del correo.
 
-## Videos (Reels)
+## Videos y Loops Animados
 
 Viven en dos frentes complementarios:
 
-1. **Micro-cápsulas de video cinematográfico (con AIAV / Wan2.2):**
-   - Clips de 3 a 5 segundos generados con **Wan2.2** y tratados con `scripts/revelado.py` (`--vaiven 1.3`).
-   - Movimiento calmo: humo de café, lluvia en una ventana, viento en un taller, luces de ciudad en un trayecto nocturno.
-   - Tipografía estática y sobria en el centro con un mensaje de oficio en Bricolage / Hanken. Cero subtítulos parpadeantes amarillos/verdes.
+1. **Loops Animados Utopía Surreal en 2K (`aiav/scripts/generar_video_utopia.py`):**
+   - **Formato:** **2K vertical (`1728×2160`, 4:5)** a `30 fps`, ciclo infinito sin costuras (`7.5 s`, 225 cuadros).
+   - **Master fotográfico 2K sin pérdida de calidad:** Se amplía la imagen base (`feed-fondos/kalabs-*_cruda.png`) a `4x` con **Real-ESRGAN x4plus** (`realesrgan-ncnn-vulkan.exe`) y se funde al `45 %` con Lanczos (`55 %`) en `1728×2160` antes de aplicar el revelado 35mm de alto contraste (`revelar()`). La escultura conserva el 100 % de su nitidez fotográfica sin deformaciones bruscas de IA.
+   - **Movimiento natural en loop continuo (Corriente suave de agua + Brisa):**
+     - **Corriente suave del agua:** 36 componentes de ondas horizontales orgánicas en perspectiva con armónicos temporales enteros ($\theta, 2\theta, 3\theta$) que fluyen de forma continua hacia la derecha sobre la laguna crepuscular, ondulando el reflejo cálido ámbar de la escultura y del cielo sin cortes ni rebote en el cierre del loop.
+     - **Viento suave:** Capas periódicas de bruma atmosférica rasante que derivan suavemente con la brisa e iluminan su paso cerca de la escultura, acompañadas de una flotación levitante mínima (`~3 px` en 2K) de los anillos.
+   - **Tipografía animada en 2K (Typewriter + Fade):** En el tercio superior, el titular en **Instrument Serif** (`134 px`, *Itálica* + Romana) se escribe letra por letra con un cursor cálido ámbar (`#ff8237`), seguido de la aparición escalonada por renglón de la bajada en **Plus Jakarta Sans 400** (`34 px`) y desvanecimiento suave para cerrar el loop infinito.
+   - **Salida directa:** `J:\Mi unidad\IG Feed\kalabs-<slug>-loop.mp4`.
 
 2. **Demostraciones funcionales y de producto (Remotion en `videos/`):**
    - Formato 1080×1920 a 30 cuadros. Área segura: entre 240 px de arriba y 470 px de abajo.
@@ -254,6 +279,29 @@ mismo tema).
 - Cupo, la agenda en línea: vitrina de tres negocios (`cupo-vitrina`),
   horarios de cerca (`cupo-detalle`), panel y celular (`cupo-panel`), ficha
   técnica (`cupo-ficha`) y carrusel de cinco láminas (`cupo-carrusel-1…5`)
+
+**Nueva Etapa Visual — Utopía Surreal** (serie `UtopiaPura.tsx`, esculturas utópicas 35mm de alto contraste + `Instrument Serif` centrado y textos orientados a soluciones)
+- Transición: del plano geométrico a la nueva dimensión escultórica (`kalabs-elevacion`)
+- Automatizaciones: menos tareas a mano, más tiempo libre (`kalabs-automatizar`)
+- Desarrollo web: una web pensada para que le escriban (`kalabs-web`)
+- Sistemas a medida: todo su negocio en un solo lugar (`kalabs-sistemas`)
+- Control y datos: números claros para decidir hoy (`kalabs-datos`)
+- Identidad de marca: no parecerse al de al lado (`kalabs-marca`)
+
+**Utopía Pura, segunda tanda: consejos 06–15** (2026-11-16; fondos de
+`E:\development\aiav\scripts\generar_utopia_consejos.py` en `feed-fondos/`)
+- Web: las redes se alquilan, su web es propia (`kalabs-propia`)
+- Automatizaciones: respuestas frecuentes en WhatsApp (`kalabs-respuestas`)
+- Sistemas: qué guardar de cada cliente (`kalabs-clientes`)
+- Marca: la marca en la fachada, el vehículo y el equipo (`kalabs-calle`)
+- Transversal: qué preguntar antes de contratar (`kalabs-contratar`)
+- Web: velocidad en el celular (`kalabs-velocidad`)
+- Automatizaciones: avisos del estado del pedido (`kalabs-pedido`)
+- Marca: renovar sin perder lo ganado (`kalabs-renovar`)
+- Automatizaciones: pedir la reseña después de la venta (`kalabs-resenas`)
+- Web: medir consultas, no visitas (`kalabs-medir`)
+- Descartado: «fotos propias vs. de banco» — sobre una imagen generada se
+  contradice.
 
 **Videos** (`videos/src/`)
 - Promos: sistemas (`promo-sistemas`), automatizaciones
