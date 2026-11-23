@@ -103,6 +103,20 @@ export const PROYECTOS: Proyecto[] = [
     imagenAlt:
       "Portada de ViaGrúa: el titular «Sabé qué hace cada chofer sin tener que llamarlo» junto al panel de traslados en un celular.",
   },
+  {
+    num: "04",
+    nombre: "Censo Celeste",
+    pitch: "Censo nacional de hinchas del fútbol uruguayo.",
+    detalle:
+      "Treinta clubes de Primera y Segunda, tabla en vivo y estadísticas por departamento y edad. Cada hincha vota en segundos sin registrarse, puede jugar en el arco y cualquier streamer puede sumar el marcador en vivo a su transmisión.",
+    href: "https://censo.kalabs.dev",
+    sitio: "censo.kalabs.dev",
+    rubro: "Censo en vivo",
+    imagen: "/proyectos/censo.webp",
+    imagenMovil: "/proyectos/censo-movil.webp",
+    imagenAlt:
+      "Portada de Censo Celeste: el titular «¿De qué cuadro sos?» y el botón para votar junto al marcador del estadio con el Capitán y el total de hinchas contados.",
+  },
 ];
 
 export type Servicio = {

@@ -2,7 +2,8 @@
  * Vuelve a sacar las capturas de los proyectos.
  *
  *   pnpm dlx playwright@latest install chromium
- *   node scripts/capturas.mjs
+ *   node scripts/capturas.mjs          # todos los sitios
+ *   node scripts/capturas.mjs censo    # sólo los indicados
  *
  * Playwright NO es dependencia del proyecto: se usa con `pnpm dlx` cuando hay
  * que refrescar las imágenes y nada más. Meter un navegador de 300 MB en las
@@ -30,7 +31,15 @@ const SITIOS = [
   { nombre: "cupo", url: "https://cupo.uy" },
   { nombre: "oleocaceres", url: "https://oleocaceres-web.vercel.app" },
   { nombre: "viagrua", url: "https://via-grua.vercel.app" },
+  { nombre: "censo", url: "https://censo.kalabs.dev" },
 ];
+
+const filtro = process.argv.slice(2);
+const objetivos = filtro.length > 0 ? SITIOS.filter((s) => filtro.includes(s.nombre)) : SITIOS;
+if (objetivos.length === 0) {
+  console.error(`Sin coincidencias para: ${filtro.join(", ")}`);
+  process.exit(1);
+}
 
 /* Densidad 2 en las dos: en la carta la captura de escritorio se ve a unos
    900 px de ancho y la del celular a unos 220, así que en una pantalla retina
@@ -51,7 +60,7 @@ for (const formato of FORMATOS) {
     locale: "es-UY",
   });
 
-  for (const sitio of SITIOS) {
+  for (const sitio of objetivos) {
     const pagina = await contexto.newPage();
     try {
       await pagina.goto(sitio.url, { waitUntil: "networkidle", timeout: 45000 });
