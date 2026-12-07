@@ -117,6 +117,20 @@ export const PROYECTOS: Proyecto[] = [
     imagenAlt:
       "Portada de Censo Celeste: el titular «¿De qué cuadro sos?» y el botón para votar junto al marcador del estadio con el Capitán y el total de hinchas contados.",
   },
+  {
+    num: "05",
+    nombre: "DB Arquitectura",
+    pitch: "Estudio de arquitectura y diseño de interiores.",
+    detalle:
+      "El portfolio de Daniela Bentancor armado como un juego de láminas de proyecto: cada obra con su rótulo técnico, galería de vistas, muestrario de materiales y ficha de encargo directo por WhatsApp.",
+    href: "https://db.com.uy",
+    sitio: "db.com.uy",
+    rubro: "Arquitectura e interiores",
+    imagen: "/proyectos/dbarquitectura.webp",
+    imagenMovil: "/proyectos/dbarquitectura-movil.webp",
+    imagenAlt:
+      "Portada de DB Arquitectura de Interiores: el titular «Espacios con identidad propia, pensados para ser habitados.» junto a la fotografía acotada de un departamento de 45 m² en Montevideo.",
+  },
 ];
 
 export type Servicio = {

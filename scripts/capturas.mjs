@@ -32,6 +32,7 @@ const SITIOS = [
   { nombre: "oleocaceres", url: "https://oleocaceres-web.vercel.app" },
   { nombre: "viagrua", url: "https://via-grua.vercel.app" },
   { nombre: "censo", url: "https://censo.kalabs.dev" },
+  { nombre: "dbarquitectura", url: "https://db.com.uy" },
 ];
 
 const filtro = process.argv.slice(2);
