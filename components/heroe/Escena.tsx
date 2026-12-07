@@ -9,7 +9,7 @@ import s from "./Escena.module.css";
  * con paralaje según la profundidad y grano en vivo, y la portada encima, con
  * RESOLVER calzado a la esfera de la toma. Es la portada de la home.
  */
-type Variante = "lago";
+type Variante = "lago" | "matriz";
 
 type Escena = Ajustes & {
   alt: string;
@@ -27,6 +27,16 @@ const ESCENAS: Record<Variante, Escena> = {
     tono: "oscuro",
     esfera: { x: 0.516, y: 0.522, r: 0.076 },
     grano: 0.036,
+  },
+  matriz: {
+    alt: "Una matriz oscura de bloques de aluminio anodizado negro mate en perspectiva, con una esfera de luz naranja cálida levitando suavemente en el núcleo central.",
+    foco: { x: 0.529, y: 0.518 },
+    zoom: 1.08,
+    paralaje: 0.032,
+    profundidad: "/heroe/matriz-profundidad.png",
+    tono: "oscuro",
+    esfera: { x: 0.529, y: 0.518, r: 0.114 },
+    grano: 0.032,
   },
 };
 

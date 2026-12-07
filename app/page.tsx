@@ -97,9 +97,9 @@ export default function Page() {
           pastillas contiguas que bajan en orden invertido hacen dudar de si la
           navegación hace lo que dice. */}
       <main id="contenido">
-        {/* La portada va sobre el video del lago, a sangre y debajo de la
+        {/* La portada va sobre el video de la matriz oscura, a sangre y debajo de la
             barra transparente; el resto se compone en la caja. */}
-        <Escena variante="lago">
+        <Escena variante="matriz">
           <Portada sobreEscena />
         </Escena>
         <div className="caja">

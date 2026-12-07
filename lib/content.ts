@@ -264,7 +264,7 @@ export const UI = {
     "Rehacer mi web, que quedó vieja.",
   ],
   portadaEnviar: "Ir al formulario con lo que escribiste",
-  portadaNota: "Estudio digital en Montevideo.",
+  portadaNota: "Desarrollo de software, webs y automatizaciones en Montevideo.",
   portadaNotaFuerte: "La primera consulta no tiene costo.",
 
   /* obra */
