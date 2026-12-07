@@ -58,10 +58,23 @@ export type Proyecto = {
 };
 
 export const PROYECTOS: Proyecto[] = [
-  /* Primero porque es el producto propio del estudio, en producción en su
-     dominio. «cupo» va en minúscula: así lo escribe su marca. */
   {
     num: "01",
+    nombre: "DB Arquitectura",
+    pitch: "Estudio de arquitectura y diseño de interiores.",
+    detalle:
+      "El portfolio de Daniela Bentancor armado como un juego de láminas de proyecto: cada obra con su rótulo técnico, galería de vistas, muestrario de materiales y ficha de encargo directo por WhatsApp.",
+    href: "https://db.com.uy",
+    sitio: "db.com.uy",
+    rubro: "Arquitectura e interiores",
+    imagen: "/proyectos/dbarquitectura.webp",
+    imagenMovil: "/proyectos/dbarquitectura-movil.webp",
+    imagenAlt:
+      "Portada de DB Arquitectura de Interiores: el titular «Espacios con identidad propia, pensados para ser habitados.» junto a la fotografía acotada de un departamento de 45 m² en Montevideo.",
+  },
+  /* «cupo» va en minúscula: así lo escribe su marca. */
+  {
+    num: "02",
     nombre: "cupo",
     pitch: "Reservas online para cualquier negocio con turnos.",
     detalle:
@@ -75,7 +88,7 @@ export const PROYECTOS: Proyecto[] = [
       "Portada de cupo: el titular «Buscamos 10 negocios para usar Cupo gratis, para siempre.» junto a las reservas del día de una barbería, una cancha de pádel y un estudio de yoga.",
   },
   {
-    num: "02",
+    num: "03",
     nombre: "Oleo Cáceres",
     nombreLargo: "Oleohidráulica Cáceres",
     pitch: "Sitio institucional industrial.",
@@ -90,7 +103,7 @@ export const PROYECTOS: Proyecto[] = [
       "Portada de Oleohidráulica Cáceres: el nombre de la empresa a gran tamaño y la fila de logos de los clientes con los que trabaja.",
   },
   {
-    num: "03",
+    num: "04",
     nombre: "ViaGrúa",
     pitch: "Flotas de grúas en tiempo real.",
     detalle:
@@ -104,7 +117,7 @@ export const PROYECTOS: Proyecto[] = [
       "Portada de ViaGrúa: el titular «Sabé qué hace cada chofer sin tener que llamarlo» junto al panel de traslados en un celular.",
   },
   {
-    num: "04",
+    num: "05",
     nombre: "Censo Celeste",
     pitch: "Censo nacional de hinchas del fútbol uruguayo.",
     detalle:
@@ -116,20 +129,6 @@ export const PROYECTOS: Proyecto[] = [
     imagenMovil: "/proyectos/censo-movil.webp",
     imagenAlt:
       "Portada de Censo Celeste: el titular «¿De qué cuadro sos?» y el botón para votar junto al marcador del estadio con el Capitán y el total de hinchas contados.",
-  },
-  {
-    num: "05",
-    nombre: "DB Arquitectura",
-    pitch: "Estudio de arquitectura y diseño de interiores.",
-    detalle:
-      "El portfolio de Daniela Bentancor armado como un juego de láminas de proyecto: cada obra con su rótulo técnico, galería de vistas, muestrario de materiales y ficha de encargo directo por WhatsApp.",
-    href: "https://db.com.uy",
-    sitio: "db.com.uy",
-    rubro: "Arquitectura e interiores",
-    imagen: "/proyectos/dbarquitectura.webp",
-    imagenMovil: "/proyectos/dbarquitectura-movil.webp",
-    imagenAlt:
-      "Portada de DB Arquitectura de Interiores: el titular «Espacios con identidad propia, pensados para ser habitados.» junto a la fotografía acotada de un departamento de 45 m² en Montevideo.",
   },
 ];
 
