@@ -8,17 +8,24 @@
     "repoGithub": "kalabsuy/kalabs",
     "pathLocal": "C:\\development\\kalabs",
     "frecuenciaMantenimientoDias": 30,
-    "ultimoMantenimientoAt": "2026-10-24T22:15:58.465Z",
+    "ultimoMantenimientoAt": "2026-12-20T22:10:33.457Z",
     "notas": "Sitio principal de la agencia y panel administrativo central.",
     "ultimoCheck": {
       "statusCode": 200,
-      "latenciaMs": 233,
-      "sslDiasRestantes": 43,
+      "latenciaMs": 320,
+      "sslDiasRestantes": 47,
       "estaOnline": true,
       "errorMensaje": null,
-      "checkedAt": "2026-10-25T02:00:24.526Z"
+      "checkedAt": "2026-12-20T21:53:34.203Z"
     },
     "historialMantenimiento": [
+      {
+        "id": "maint_1797804633458_ks4l",
+        "tipo": "seguridad",
+        "titulo": "Mantenimiento preventivo y parches de seguridad (8 → 0 vulns)",
+        "descripcion": "Actualización a Next.js 16.5.3, React 19.3.1, @supabase/supabase-js 2.120.1 y nodemailer 10.6.8. pnpm audit: 0 vulnerabilidades. tsc --noEmit y next build OK. Health check 200 OK (SSL 47d).",
+        "realizadoAt": "2026-12-20T22:10:33.457Z"
+      },
       {
         "id": "maint_1792880158464_pzou",
         "tipo": "preventivo",
@@ -36,16 +43,25 @@
     "estado": "produccion",
     "pathLocal": null,
     "frecuenciaMantenimientoDias": 30,
-    "ultimoMantenimientoAt": "2026-10-10T14:30:00Z",
+    "ultimoMantenimientoAt": "2026-12-20T22:10:33.457Z",
     "notas": "Plataforma en producción para clientes.",
     "ultimoCheck": {
       "statusCode": 200,
-      "latenciaMs": 558,
-      "sslDiasRestantes": 70,
+      "latenciaMs": 100,
+      "sslDiasRestantes": 72,
       "estaOnline": true,
       "errorMensaje": null,
-      "checkedAt": "2026-10-25T02:00:24.527Z"
-    }
+      "checkedAt": "2026-12-20T21:53:34.752Z"
+    },
+    "historialMantenimiento": [
+      {
+        "id": "maint_1797804633458_ve90",
+        "tipo": "preventivo",
+        "titulo": "Verificación de salud, SSL y tests en código base",
+        "descripcion": "Health check en producción: https://cupo.uy 200 OK (100ms, SSL 72d). Suite de tests de cupo/miagendauy verificada (184/184 OK).",
+        "realizadoAt": "2026-12-20T22:10:33.457Z"
+      }
+    ]
   },
   {
     "slug": "viagrua",
@@ -55,16 +71,25 @@
     "estado": "produccion",
     "pathLocal": "C:\\development\\ViaGrua",
     "frecuenciaMantenimientoDias": 30,
-    "ultimoMantenimientoAt": "2026-09-20T10:00:00Z",
+    "ultimoMantenimientoAt": "2026-12-20T22:10:33.457Z",
     "notas": "Aplicación y landing de auxilio mecánico y grúas.",
     "ultimoCheck": {
       "statusCode": 200,
-      "latenciaMs": 316,
-      "sslDiasRestantes": 33,
+      "latenciaMs": 1189,
+      "sslDiasRestantes": 39,
       "estaOnline": true,
       "errorMensaje": null,
-      "checkedAt": "2026-10-25T02:00:24.528Z"
-    }
+      "checkedAt": "2026-12-20T21:53:34.917Z"
+    },
+    "historialMantenimiento": [
+      {
+        "id": "maint_1797804633458_vz0b",
+        "tipo": "seguridad",
+        "titulo": "Actualización mayor de parches de seguridad (103 → 0 vulns)",
+        "descripcion": "Actualización de dependencias (Next.js 16.5.3, React 19.3.1, Zod 4.6.7, Vite 8.4.4 + overrides glob/minimatch). pnpm audit: 0 vulnerabilidades. Vitest 202/202 OK, eslint 0 errores, tsc y next build OK. Health check 200 OK (SSL 39d).",
+        "realizadoAt": "2026-12-20T22:10:33.457Z"
+      }
+    ]
   },
   {
     "slug": "oleocaceres",
@@ -74,16 +99,25 @@
     "estado": "produccion",
     "pathLocal": "C:\\development\\oleocaceres-web",
     "frecuenciaMantenimientoDias": 45,
-    "ultimoMantenimientoAt": "2026-09-15T11:00:00Z",
+    "ultimoMantenimientoAt": "2026-12-20T22:10:33.457Z",
     "notas": "Portal web de Oleo Cáceres.",
     "ultimoCheck": {
       "statusCode": 200,
-      "latenciaMs": 221,
-      "sslDiasRestantes": 33,
+      "latenciaMs": 506,
+      "sslDiasRestantes": 39,
       "estaOnline": true,
       "errorMensaje": null,
-      "checkedAt": "2026-10-25T02:00:24.529Z"
-    }
+      "checkedAt": "2026-12-20T21:53:36.228Z"
+    },
+    "historialMantenimiento": [
+      {
+        "id": "maint_1797804633458_6x0i",
+        "tipo": "seguridad",
+        "titulo": "Actualización de dependencias y parches (24 → 0 vulns)",
+        "descripcion": "Actualización de React 19.3.1, Tailwind 4.3.5, Vite 7.3.8 y typescript-eslint 8.76.0. pnpm audit: 0 vulnerabilidades. eslint, tsc -b y vite build OK. Health check 200 OK (SSL 39d).",
+        "realizadoAt": "2026-12-20T22:10:33.457Z"
+      }
+    ]
   },
   {
     "slug": "oleofin",
@@ -93,16 +127,25 @@
     "estado": "produccion",
     "pathLocal": "C:\\development\\OleoCaceresFin",
     "frecuenciaMantenimientoDias": 45,
-    "ultimoMantenimientoAt": "2026-09-12T16:00:00Z",
+    "ultimoMantenimientoAt": "2026-12-20T22:10:33.457Z",
     "notas": "Sistema de finanzas y gestión de Oleo Cáceres.",
     "ultimoCheck": {
       "statusCode": 200,
-      "latenciaMs": 1264,
-      "sslDiasRestantes": 33,
+      "latenciaMs": 1439,
+      "sslDiasRestantes": 39,
       "estaOnline": true,
       "errorMensaje": null,
-      "checkedAt": "2026-10-25T02:00:25.227Z"
-    }
+      "checkedAt": "2026-12-20T21:53:36.860Z"
+    },
+    "historialMantenimiento": [
+      {
+        "id": "maint_1797804633458_wkez",
+        "tipo": "seguridad",
+        "titulo": "Limpieza de lockfile y parches de seguridad (39 → 0 vulns)",
+        "descripcion": "Actualización a Next.js 16.5.3, React 19.3.1, Zod 4.6.6+ y reconstrucción limpia de lockfile con @testing-library/dom. npm audit: 0 vulnerabilidades. Vitest 87/87 OK, eslint 0 errores, tsc y next build OK. Health check 200 OK (SSL 39d).",
+        "realizadoAt": "2026-12-20T22:10:33.457Z"
+      }
+    ]
   },
   {
     "slug": "miagendauy",
@@ -112,8 +155,17 @@
     "estado": "desarrollo",
     "pathLocal": "C:\\development\\miagendauy",
     "frecuenciaMantenimientoDias": 30,
-    "ultimoMantenimientoAt": "2026-10-20T20:00:00Z",
-    "notas": "Next.js con Cloudflare Workers y Neon Postgres para reservas."
+    "ultimoMantenimientoAt": "2026-12-20T22:10:33.457Z",
+    "notas": "Next.js con Cloudflare Workers y Neon Postgres para reservas.",
+    "historialMantenimiento": [
+      {
+        "id": "maint_1797804633458_fbeg",
+        "tipo": "seguridad",
+        "titulo": "Actualización Next.js 16.5.3, Vitest 4 y parches (43 → 0 vulns)",
+        "descripcion": "Actualización de Next.js 16.5.3, React 19.3.1, eslint-config-next 16.5.3, Vitest 4.1.12 y override terser >=5.51.3. pnpm audit: 0 vulnerabilidades. Vitest 184/184 OK, eslint 0 errores, typecheck y next build OK.",
+        "realizadoAt": "2026-12-20T22:10:33.457Z"
+      }
+    ]
   },
   {
     "slug": "censopuerrul",
@@ -123,7 +175,16 @@
     "estado": "mantenimiento",
     "pathLocal": "C:\\development\\kalabs\\prospectos\\censopuerrul",
     "frecuenciaMantenimientoDias": 60,
-    "ultimoMantenimientoAt": "2026-10-23T22:00:00Z",
-    "notas": "Prospecto reciente en desarrollo."
+    "ultimoMantenimientoAt": "2026-12-20T22:10:33.457Z",
+    "notas": "Prospecto reciente en desarrollo.",
+    "historialMantenimiento": [
+      {
+        "id": "maint_1797804633458_wrib",
+        "tipo": "seguridad",
+        "titulo": "Actualización Next.js 16.5.3, sharp 0.35.6 y parches (39 → 0 vulns)",
+        "descripcion": "Actualización de Next.js 16.5.3, React 19.3.1, wrangler 4.176.0 y sharp 0.35.6. pnpm audit: 0 vulnerabilidades. tsc --noEmit y next build --webpack OK.",
+        "realizadoAt": "2026-12-20T22:10:33.457Z"
+      }
+    ]
   }
 ]
