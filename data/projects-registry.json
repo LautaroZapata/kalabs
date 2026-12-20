@@ -12,11 +12,11 @@
     "notas": "Sitio principal de la agencia y panel administrativo central.",
     "ultimoCheck": {
       "statusCode": 200,
-      "latenciaMs": 320,
+      "latenciaMs": 386,
       "sslDiasRestantes": 47,
       "estaOnline": true,
       "errorMensaje": null,
-      "checkedAt": "2026-12-20T21:53:34.203Z"
+      "checkedAt": "2026-12-20T22:18:55.626Z"
     },
     "historialMantenimiento": [
       {
@@ -47,11 +47,11 @@
     "notas": "Plataforma en producción para clientes.",
     "ultimoCheck": {
       "statusCode": 200,
-      "latenciaMs": 100,
+      "latenciaMs": 594,
       "sslDiasRestantes": 72,
       "estaOnline": true,
       "errorMensaje": null,
-      "checkedAt": "2026-12-20T21:53:34.752Z"
+      "checkedAt": "2026-12-20T22:18:56.129Z"
     },
     "historialMantenimiento": [
       {
@@ -75,11 +75,11 @@
     "notas": "Aplicación y landing de auxilio mecánico y grúas.",
     "ultimoCheck": {
       "statusCode": 200,
-      "latenciaMs": 1189,
+      "latenciaMs": 195,
       "sslDiasRestantes": 39,
       "estaOnline": true,
       "errorMensaje": null,
-      "checkedAt": "2026-12-20T21:53:34.917Z"
+      "checkedAt": "2026-12-20T22:18:56.763Z"
     },
     "historialMantenimiento": [
       {
@@ -103,11 +103,11 @@
     "notas": "Portal web de Oleo Cáceres.",
     "ultimoCheck": {
       "statusCode": 200,
-      "latenciaMs": 506,
+      "latenciaMs": 300,
       "sslDiasRestantes": 39,
       "estaOnline": true,
       "errorMensaje": null,
-      "checkedAt": "2026-12-20T21:53:36.228Z"
+      "checkedAt": "2026-12-20T22:18:57.040Z"
     },
     "historialMantenimiento": [
       {
@@ -131,11 +131,11 @@
     "notas": "Sistema de finanzas y gestión de Oleo Cáceres.",
     "ultimoCheck": {
       "statusCode": 200,
-      "latenciaMs": 1439,
+      "latenciaMs": 846,
       "sslDiasRestantes": 39,
       "estaOnline": true,
       "errorMensaje": null,
-      "checkedAt": "2026-12-20T21:53:36.860Z"
+      "checkedAt": "2026-12-20T22:18:57.429Z"
     },
     "historialMantenimiento": [
       {
@@ -170,9 +170,9 @@
   {
     "slug": "censopuerrul",
     "nombre": "Censo Puerrul",
-    "url": null,
+    "url": "https://censo.kalabs.dev",
     "categoria": "prospecto",
-    "estado": "mantenimiento",
+    "estado": "produccion",
     "pathLocal": "C:\\development\\kalabs\\prospectos\\censopuerrul",
     "frecuenciaMantenimientoDias": 60,
     "ultimoMantenimientoAt": "2026-12-20T22:10:33.457Z",
@@ -185,6 +185,14 @@
         "descripcion": "Actualización de Next.js 16.5.3, React 19.3.1, wrangler 4.176.0 y sharp 0.35.6. pnpm audit: 0 vulnerabilidades. tsc --noEmit y next build --webpack OK.",
         "realizadoAt": "2026-12-20T22:10:33.457Z"
       }
-    ]
+    ],
+    "ultimoCheck": {
+      "statusCode": 200,
+      "latenciaMs": 347,
+      "sslDiasRestantes": 53,
+      "estaOnline": true,
+      "errorMensaje": null,
+      "checkedAt": "2026-12-20T22:18:58.366Z"
+    }
   }
 ]
